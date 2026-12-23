@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAMOE Cakes</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Georgia,serif}
+body{background:#fbf6ee;color:#2b1608}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 32px;position:fixed;width:100%;background:rgba(251,246,238,.94);z-index:20}
+nav a{color:#2b1608;text-decoration:none;margin:0 13px;font-size:13px;letter-spacing:1px;font-family:Arial}
+.logo{font-size:27px;letter-spacing:5px;font-weight:bold}
+.btn{background:#2b1608;color:#fff;padding:12px 24px;border-radius:30px;border:none;cursor:pointer;font-weight:bold;font-family:Arial}
+.gold{background:#c69a5d;color:#fff}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:space-between;padding:120px 50px 60px}
+.hero small{letter-spacing:4px;color:#c69a5d;font-family:Arial;font-size:12px}
+.hero h1{font-size:62px;line-height:1.02;margin:18px 0}
+.hero p{color:#7a675a;line-height:1.7;max-width:430px;font-family:Arial}
+.hero img{width:460px;max-width:48%;height:500px;object-fit:cover;border-radius:24px;box-shadow:0 30px 80px rgba(43,22,8,.25);animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.section{padding:95px 40px;text-align:center}
+.section small{letter-spacing:4px;color:#c69a5d;font-family:Arial;font-size:12px}
+.section h2{font-size:50px;margin:14px 0}
+.section p{color:#7a675a;max-width:620px;margin:auto;line-height:1.7;font-family:Arial}
+.filters{margin:32px 0}
+.filters button{padding:10px 20px;border-radius:30px;border:1px solid #d8c3aa;background:#fff;cursor:pointer;margin:4px;font-weight:bold}
+.filters button.active{background:#2b1608;color:#fff}
+#search{width:360px;max-width:90%;padding:14px 20px;border-radius:30px;border:1px solid #d8c3aa}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:1150px;margin:auto;text-align:left}
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 12px 35px rgba(43,22,8,.08);transition:.3s;position:relative}
+.card:hover{transform:translateY(-8px)}
+.card img{width:100%;height:230px;object-fit:cover}
+.card.out img{filter:grayscale(1);opacity:.55}
+.badge{position:absolute;top:14px;left:14px;z-index:2;padding:7px 13px;border-radius:30px;color:#fff;font-family:Arial;font-size:11px;font-weight:bold;letter-spacing:1px}
+.badge.in{background:#16a34a}.badge.out{background:#dc2626}
+.card div{padding:18px}.card h3{font-size:21px;margin-bottom:6px}
+.card p{font-size:13px;margin:0}
+.price{color:#c69a5d;font-size:21px;font-weight:bold;margin:12px 0;font-family:Arial}
+select,input,textarea{width:100%;padding:11px;border:1px solid #e2d2bd;border-radius:10px;margin:6px 0;font-family:Arial;background:#fff}
+.card button{width:100%}
+.card button:disabled{background:#d6d3d1;color:#78716c;cursor:not-allowed}
+.craft{background:#211106;color:#f7ead7}.craft p{color:#cbb79f}
+.craft img{width:520px;max-width:92%;height:380px;object-fit:cover;border-radius:24px;margin-top:35px}
+.cta{padding:110px 30px;text-align:center}.cta h2{font-size:58px;line-height:1.05}
+footer{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;background:#211106;color:#cbb79f;padding:60px 40px;font-family:Arial;font-size:14px;line-height:2}
+footer b{color:#fff;letter-spacing:2px}
+.drawer{position:fixed;right:-400px;top:0;width:370px;max-width:92%;height:100%;background:#fff;z-index:50;padding:25px;transition:.3s;overflow:auto;box-shadow:-10px 0 40px rgba(0,0,0,.2)}
+.drawer.open{right:0}
+.item{display:flex;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #eee;font-family:Arial;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:21px;margin:22px 0;font-weight:bold}
+.adminBtn{position:fixed;bottom:20px;left:20px;z-index:60;background:#c69a5d;color:#fff;padding:14px 20px;border-radius:30px;border:none;font-weight:bold;cursor:pointer}
+.panel{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:70;display:none;align-items:center;justify-content:center;padding:16px}
+.panel.open{display:flex}
+.box{background:#fff;width:540px;max-width:100%;max-height:92vh;overflow:auto;border-radius:20px;padding:24px;font-family:Arial}
+.box label{font-size:13px;font-weight:bold;display:block;margin-top:12px}
+.box button{width:100%;margin-top:14px}
+.adminItem{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #eee;font-size:14px}
+.adminItem .acts{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.adminItem button{width:auto;margin:0;padding:7px 11px;font-size:12px}
+@media(max-width:800px){nav a{display:none}.hero{flex-direction:column;text-align:center;padding-top:110px}.hero h1{font-size:42px}.hero img{max-width:92%;height:380px;margin-top:32px}.grid{grid-template-columns:1fr 1fr}footer{grid-template-columns:1fr 1fr}.cta h2{font-size:40px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo" id="shopName">CAMOE</div>
+<div><a href="#">HOME</a><a href="#shop">COLLECTIONS</a><a href="#story">OUR STORY</a><a href="#contact">CONTACT</a></div>
+<button class="btn" onclick="toggleCart()">🛒 CART <span id="count">0</span></button>
+</nav>
+
+<section class="hero">
+<div>
+<small>PREMIUM BAKERY</small>
+<h1>THE ART OF<br>EXTRAORDINARY<br>CAKES</h1>
+<p>Crafted with passion. Designed to be remembered. Birthday ho ya shaadi, cake aisa ki photo pehle, khana baad me.</p>
+<button class="btn" style="margin-top:26px" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">CREATE YOUR COLLECTION →</button>
+</div>
+<img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900">
+</section>
+
+<section class="section" id="shop">
+<small>SIGNATURE COLLECTIONS</small>
+<h2>Signature Collections</h2>
+<p>Jo cake hai uspar BUY NOW, jo khatam hai uspar OUT OF STOCK. Saaf saaf dikhega.</p>
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">All Cakes</button>
+<button onclick="setFilter('chocolate',this)">Chocolate</button>
+<button onclick="setFilter('fruit',this)">Fruit</button>
+<button onclick="setFilter('celebration',this)">Celebration</button>
+<button onclick="setFilter('eggless',this)">Eggless</button>
+</div>
+<input id="search" placeholder="🔍 Cake dhoondho..." oninput="render()">
+<div class="grid" id="grid" style="margin-top:35px"></div>
+</section>
+
+<section class="section craft" id="story">
+<small>OUR STORY</small>
+<h2>The Art of Craftsmanship</h2>
+<p>Har cake order par banta hai. Taaza cream, asli chocolate, aur upar sajawat haath se.</p>
+<img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=1000">
+</section>
+
+<section class="cta" id="contact">
+<small style="letter-spacing:4px;color:#c69a5d">PREMIUM CTA</small>
+<h2>MAKE EVERY MOMENT<br>EXTRAORDINARY</h2>
+<button class="btn gold" style="margin-top:28px;padding:16px 34px" onclick="toggleCart()">CREATE YOUR ORDER →</button>
+</section>
+
+<footer>
+<div><b id="footName">CAMOE</b><br>Extraordinary Cakes</div>
+<div><b>HOME</b><br>Collections<br>Our Story<br>Contact</div>
+<div><b>COLLECTIONS</b><br>Chocolate<br>Fruit<br>Celebration<br>Eggless</div>
+<div><b>CONTACT US</b><br><span id="footPhone"></span><br>Subah 9 - Raat 10</div>
+</footer>
+
+<button class="adminBtn" onclick="openAdmin()">⚙️ DUKAAN WALA MODE</button>
+
+<div class="drawer" id="drawer">
+<span style="float:right;cursor:pointer;font-size:22px" onclick="toggleCart()">✕</span>
+<h3 style="font-size:27px;margin-bottom:18px">Your Order 🎂</h3>
+<div id="items"></div>
+<label style="font-family:Arial;font-size:13px;font-weight:bold">Cake par kya likhna hai?</label>
+<input id="cakeMsg" placeholder="Jaise: Happy Birthday Aarav">
+<label style="font-family:Arial;font-size:13px;font-weight:bold">Kis date ko chahiye?</label>
+<input id="cakeDate" type="date">
+<label style="font-family:Arial;font-size:13px;font-weight:bold">Tumhara naam</label>
+<input id="custName" placeholder="Apna naam likho">
+<div class="total"><span>Total</span><span id="total">₹0</span></div>
+<button class="btn" style="width:100%;background:#16a34a" onclick="checkout()">WHATSAPP PAR ORDER BHEJO →</button>
+</div>
+
+<div class="panel" id="panel"><div class="box">
+<h3 style="font-size:24px">⚙️ Dukaan Wala Mode</h3>
+<p style="color:#777;font-size:13px;margin-top:6px">Cake khatam ho to <b>Out of Stock</b> dabao. Wapas aaye to <b>In Stock</b> dabao. Naya jodne ki zarurat nahi.</p>
+<label>Dukaan ka naam</label><input id="aShop">
+<label>Dukaan ka WhatsApp number</label><input id="aWhats">
+<hr style="margin:20px 0">
+<h3 id="formTitle">Naya Cake Jodo ➕</h3>
+<label>Cake ka naam</label><input id="aName">
+<label>Detail</label><input id="aDesc">
+<label>500g ka daam ₹</label><input id="aPrice" type="number">
+<label>Category</label>
+<select id="aCat"><option value="chocolate">Chocolate</option><option value="fruit">Fruit</option><option value="celebration">Celebration</option><option value="eggless">Eggless</option></select>
+<label>Photo ka link</label><input id="aImg">
+<button class="btn gold" onclick="saveAdmin()">SAVE KARO ✅</button>
+<button class="btn" id="cancelEdit" style="background:#eee;color:#111;display:none" onclick="resetForm()">Edit Cancel Karo</button>
+<h3 style="margin-top:24px">Saare Cake (Live List)</h3>
+<div id="adminList"></div>
+<button class="btn" style="background:#eee;color:#111" onclick="closeAdmin()">Band Karo</button>
+</div></div>
+
+<script>
+let shop=JSON.parse(localStorage.getItem('camoeShop2')||'null')||{
+name:'CAMOE',whats:'919369726094',
+products:[
+{name:'Chocolate Truffle Cake',desc:'Dark chocolate, ganache drip',price:549,cat:'chocolate',stock:true,img:'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700'},
+{name:'Strawberry Cream Cake',desc:'Taazi strawberry, soft cream',price:599,cat:'fruit',stock:true,img:'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700'},
+{name:'Celebration Cake',desc:'Birthday aur party ke liye khaas',price:799,cat:'celebration',stock:true,img:'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=700'},
+{name:'Eggless Vanilla Cake',desc:'Bina ande wala, sabke liye',price:449,cat:'eggless',stock:true,img:'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=700'},
+{name:'Black Forest Cake',desc:'Cherry, chocolate, cream',price:529,cat:'chocolate',stock:false,img:'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=700'},
+{name:'Mixed Fruit Cake',desc:'Season ke taaze phal upar',price:649,cat:'fruit',stock:true,img:'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=700'},
+{name:'Red Velvet Cake',desc:'Cream cheese frosting ke saath',price:699,cat:'celebration',stock:true,img:'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=700'},
+{name:'Eggless Chocolate Cake',desc:'Bina anda, pura chocolate swaad',price:499,cat:'eggless',stock:true,img:'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700'}
+]};
+let cart=[],filter='all',editIndex=-1;
+function save(){localStorage.setItem('camoeShop2',JSON.stringify(shop))}
+function setFilter(f,btn){filter=f;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');render();}
+function render(){
+shopName.innerText=shop.name;footName.innerText=shop.name;footPhone.innerText='WhatsApp: '+shop.whats;
+let q=search.value.toLowerCase();
+let list=shop.products.filter(p=>(filter=='all'||p.cat==filter)&&p.name.toLowerCase().includes(q));
+grid.innerHTML=list.length?list.map(p=>{
+let i=shop.products.indexOf(p);
+return `<div class="card ${p.stock?'':'out'}">
+<span class="badge ${p.stock?'in':'out'}">${p.stock?'● IN STOCK':'● OUT OF STOCK'}</span>
+<img src="${p.img}"><div><h3>${p.name}</h3><p>${p.desc}</p>
+<div class="price">₹${p.price} <small style="color:#999;font-size:12px">/ 500g</small></div>
+<select id="w${i}" ${p.stock?'':'disabled'}><option value="1">500g - ₹${p.price}</option><option value="1.8">1kg - ₹${Math.round(p.price*1.8)}</option><option value="3.4">2kg - ₹${Math.round(p.price*3.4)}</option></select>
+${p.stock
+?`<button class="btn" onclick="buyNow(${i})">BUY NOW 🎂</button>
+<button class="btn" style="background:#fff;color:#2b1608;border:1px solid #d8c3aa;margin-top:8px" onclick="addToCart(${i})">ADD TO CART</button>`
+:`<button class="btn" disabled>OUT OF STOCK</button>`}
+</div></div>`}).join('')
+:'<p style="font-family:Arial;color:#888">Ye cake nahi mila.</p>';
+adminList.innerHTML=shop.products.map((p,i)=>`<div class="adminItem">
+<span><b>${p.name}</b><br>₹${p.price} • ${p.stock?'<span style="color:#16a34a;font-weight:bold">In Stock</span>':'<span style="color:#dc2626;font-weight:bold">Out of Stock</span>'}</span>
+<span class="acts">
+<button class="btn" style="background:${p.stock?'#dc2626':'#16a34a'}" onclick="toggleStock(${i})">${p.stock?'Out of Stock':'In Stock'}</button>
+<button class="btn gold" onclick="editProduct(${i})">✏️ Edit</button>
+<button class="btn" style="background:#eee;color:#111" onclick="delProduct(${i})">✕</button>
+</span></div>`).join('');
+save();
+}
+function addToCart(i,open){
+let p=shop.products[i];if(!p.stock)return;
+let m=parseFloat(document.getElementById('w'+i).value);
+let weight=m==1?'500g':m==1.8?'1kg':'2kg';
+cart.push({name:p.name+' ('+weight+')',price:Math.round(p.price*m)});
+renderCart();
+if(open)drawer.classList.add('open');else alert(p.name+' cart me gaya 🎂');
+}
+function buyNow(i){addToCart(i,true)}
+function renderCart(){
+count.innerText=cart.length;
+total.innerText='₹'+cart.reduce((s,i)=>s+i.price,0);
+items.innerHTML=cart.length?cart.map((i,x)=>`<div class="item"><span>${i.name}</span><span>₹${i.price} <b style="color:red;cursor:pointer" onclick="cart.splice(${x},1);renderCart()">✕</b></span></div>`).join('')
+:'<p style="color:#888;font-family:Arial">Cart khaali hai.</p>';
+}
+function toggleCart(){drawer.classList.toggle('open')}
+function checkout(){
+if(!cart.length)return alert('Pehle cake add karo 😅');
+let lines=cart.map(i=>`- ${i.name}: ₹${i.price}`).join('%0A');
+let msg=`Namaste ${shop.name}, main ${custName.value||'ek customer'} hu.%0AMujhe ye cake order karna hai:%0A${lines}%0ATotal: ${total.innerText}%0ACake par likhna hai: ${encodeURIComponent(cakeMsg.value||'-')}%0ADate: ${cakeDate.value||'-'}`;
+window.open('https://wa.me/'+shop.whats+'?text='+msg);
+}
+function openAdmin(){
+let pin=prompt('Dukaan wala PIN daalo');
+if(pin!='1234')return alert('PIN galat hai');
+panel.classList.add('open');aShop.value=shop.name;aWhats.value=shop.whats;render();
+}
+function closeAdmin(){panel.classList.remove('open');resetForm();}
+function editProduct(i){
+editIndex=i;let p=shop.products[i];
+formTitle.innerText='✏️ Edit Karo: '+p.name;
+aName.value=p.name;aDesc.value=p.desc;aPrice.value=p.price;aCat.value=p.cat;aImg.value=p.img;
+cancelEdit.style.display='block';
+document.querySelector('.box').scrollTop=0;
+}
+function resetForm(){
+editIndex=-1;formTitle.innerText='Naya Cake Jodo ➕';
+aName.value='';aDesc.value='';aPrice.value='';aImg.value='';
+cancelEdit.style.display='none';
+}
+function saveAdmin(){
+shop.name=aShop.value.toUpperCase()||shop.name;
+shop.whats=aWhats.value||shop.whats;
+if(aName.value.trim()){
+let data={name:aName.value,desc:aDesc.value||'Taaza bana hua cake',price:parseInt(aPrice.value)||499,cat:aCat.value,
+img:aImg.value||'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700'};
+if(editIndex>=0){data.stock=shop.products[editIndex].stock;shop.products[editIndex]=data;}
+else{data.stock=true;shop.products.unshift(data);}
+resetForm();
+}
+render();alert('Save ho gaya ✅');
+}
+function toggleStock(i){shop.products[i].stock=!shop.products[i].stock;render();}
+function delProduct(i){if(confirm('Ye cake hamesha ke liye hata du?')){shop.products.splice(i,1);render();}}
+render();renderCart();
+</script>
+</body>
+</html>
